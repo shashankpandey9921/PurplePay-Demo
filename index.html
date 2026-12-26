@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16064d">
+    <link rel="manifest" href="manifest.json">
+    <title>PurplePay </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="wallet-row">
+            <div class="wallet-avatar">P</div>
+            <div class="wallet-copy">
+                <button class="wallet-balance" onclick="showPage('bank')">
+                    Wallet: <strong id="balance">₹25,000.00</strong> <span>⌄</span>
+                </button>
+                <button class="wallet-details" onclick="showPage('bank')">
+                    View  details · <span id="displayName">Shashank Pandey</span>
+                </button>
+            </div>
+        </div>
+        <button class="reward-shortcut" onclick="showPage('rewards')">
+            💎<span class="notification-dot">4</span>
+        </button>
+    </header>
+
+    <div class="demo-banner">
+         •  PAYMENTS • BANK CONNECTION
+    </div>
+
+    <main id="home" class="page active">
+
+        <section class="hero">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+
+            <p class="hero-kicker">A little something for your  journey</p>
+            <h1>₹100 <em></em><br>Cashback</h1>
+            <p class="hero-subtitle">Explore the PurplePay experience</p>
+
+            <div class="hero-art">
+                <div class="snow snow-one"></div>
+                <div class="snow snow-two"></div>
+                <div class="hero-gift gift-one">🎁</div>
+                <div class="hero-gift gift-two">✨</div>
+
+                <div class="hero-mark">
+                    <span class="hero-mark-icon">P</span>
+                    <strong>PurplePay</strong>
+                    <small>PAYMENT EXPERIENCE</small>
+                </div>
+
+                <div class="hero-checks">
+                    <span>✓</span><span>✓</span><span>✓</span>
+                    <span>✓</span><span>✓</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-panel">
+            <div class="quick-grid">
+
+                <button class="quick-action" onclick="showPage('mobile')">
+                    <span class="quick-icon promo-icon">₹<small>100</small></span>
+                    <span>Pay Mobile /<br>UPI ID</span>
+                </button>
+
+                <button class="quick-action" onclick="showPage('bank')">
+                    <span class="quick-icon">▤<small class="mini-arrow">↗</small></span>
+                    <span>Pay to<br>Bank A/c</span>
+                </button>
+
+                <button class="quick-action" onclick="showPage('qr')">
+                    <span class="quick-icon">▣<small class="mini-rupee">₹</small></span>
+                    <span>Pocket<br>UPI </span>
+                </button>
+
+                <button class="quick-action" onclick="showPage('refer')">
+                    <span class="quick-icon">♧<small class="mini-arrow">↗</small></span>
+                    <span>Refer &<br>Earn</span>
+                </button>
+
+            </div>
+
+            <button class="setup-button" onclick="showPage('allservices')">
+                Explore services <span>›</span>
+            </button>
+        </section>
+
+        <button class="loan-promo" onclick="showPage('loans')">
+            <span class="loan-badge">ZIP<br><b>EMI</b></span>
+            <span>
+                <strong>Explore a  loan</strong>
+                <small>Illustrative information only · no applications</small>
+            </span>
+            <span class="promo-arrow">›</span>
+        </button>
+
+        <section class="services-panel">
+            <div class="panel-heading">
+                <h2>Recharge & more</h2>
+                <button onclick="showPage('allservices')">See all ›</button>
+            </div>
+
+            <div class="service-grid">
+
+                <button class="service-item" onclick="showPage('loans')">
+                    <span class="service-icon zip-icon">ZIP<br><b>EMI</b></span>
+                    <span>Loan </span>
+                </button>
+
+                <button class="service-item" onclick="showPage('recharge')">
+                    <span class="service-icon">▯<i>ϟ</i></span>
+                    <span>Mobile<br>recharge</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('bank')">
+                    <span class="service-icon">▱<i>₹</i></span>
+                    <span>Bank<br>balance</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('bills')">
+                    <span class="service-icon">▢<i>⌂</i></span>
+                    <span>Bill<br>payments</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('electricity')">
+                    <span class="service-icon">ϟ</span>
+                    <span>Electricity</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('dth')">
+                    <span class="service-icon">▣</span>
+                    <span>DTH</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('rewards')">
+                    <span class="service-icon">♕</span>
+                    <span>Rewards</span>
+                </button>
+
+                <button class="service-item" onclick="showPage('refer')">
+                    <span class="service-icon">♧</span>
+                    <span>Refer & earn</span>
+                </button>
+
+            </div>
+        </section>
+
+        <section class="recent-section">
+            <div class="panel-heading">
+                <h2>Recent activity</h2>
+                <button onclick="showPage('history')">History ›</button>
+            </div>
+
+            <div id="recentActivity" class="activity-list">
+                <p class="empty">No  activity yet.</p>
+            </div>
+        </section>
+
+        
+
+    </main>
+
+    <main id="allservices" class="page">
+        <button class="back" onclick="showPage('home')">← Home</button>
+        <h2>All  services</h2>
+
+        <div class="all-service-list">
+            <button onclick="showPage('mobile')">📱 <span>Pay to Mobile / UPI ID</span> ›</button>
+            <button onclick="showPage('bank')">🏦 <span>Bank account demo</span> ›</button>
+            <button onclick="showPage('qr')">▦ <span>QR experience demo</span> ›</button>
+            <button onclick="showPage('recharge')">📲 <span>Mobile recharge</span> ›</button>
+            <button onclick="showPage('electricity')">💡 <span>Electricity bill</span> ›</button>
+            <button onclick="showPage('dth')">📺 <span>DTH recharge</span> ›</button>
+            <button onclick="showPage('bills')">🧾 <span>Other bills</span> ›</button>
+            <button onclick="showPage('refer')">🎁 <span>Refer & earn</span> ›</button>
+            <button onclick="showPage('loans')">💰 <span>Loan information</span> ›</button>
+            <button onclick="showPage('rewards')">🏆 <span>Rewards</span> ›</button>
+        </div>
+    </main>
+
+    <main id="mobile" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Pay to Mobile</h2>
+
+        <div class="demo-card">
+            <div class="demo-label">ONLY</div>
+            <p>Mobile number</p>
+            <input id="mobileNumber" placeholder="Enter demo number" maxlength="10">
+            <p>Displayed amount (₹)</p>
+            <input id="mobileAmount" type="number" placeholder="Enter amount">
+            <button class="primary" onclick="simulateAction('Mobile payment')">Preview </button>
+            <p class="disclaimer">This screen send money or process a payment.</p>
+        </div>
+    </main>
+
+    <main id="bank" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Wallet details</h2>
+
+        <div class="demo-card">
+            <div class="demo-label">BALANCE</div>
+            <h3>account</h3>
+            <p>Displayed balance</p>
+            <h2 id="bankBalance">₹25,000.00</h2>
+            <button class="edit-btn" onclick="editBalance()">✎ Edit displayed  balance</button>
+            <button class="primary" onclick="simulateAction('Wallet details')">View  details</button>
+            <p class="disclaimer">bank account is connected.</p>
+        </div>
+    </main>
+
+    <main id="qr" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>QR experience demo</h2>
+
+        <div class="demo-card center">
+            <div class="demo-label">SCANNING </div>
+            <div class="qr-placeholder">▦</div>
+            <p> scan QR codes.</p>
+            <button class="primary" onclick="simulateAction('QR experience')">View </button>
+        </div>
+    </main>
+
+    <main id="recharge" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Mobile Recharge</h2>
+
+        <div class="demo-card">
+            <div class="demo-label">Pay ONLY</div>
+            <input id="rechargeNumber" placeholder="Demo mobile number" maxlength="10">
+
+            <select id="operator">
+                <option value="">Select operator</option>
+                <option>Airtel</option>
+                <option>Jio</option>
+                <option>Vi</option>
+                <option>BSNL</option>
+            </select>
+
+            <select id="plan">
+                <option value="">Select demo plan</option>
+                <option value="199">₹199 -  Plan</option>
+                <option value="299">₹299 -  Plan</option>
+                <option value="399">₹399 -  Plan</option>
+            </select>
+
+            <button class="primary" onclick="simulateAction('Mobile recharge')">Preview </button>
+        </div>
+    </main>
+
+    <main id="electricity" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Electricity Bill</h2>
+
+        <div class="demo-card">
+            <div class="demo-label"></div>
+            <input placeholder="Demo consumer number">
+            <input type="number" placeholder="Demo bill amount">
+            <button class="primary" onclick="simulateAction('Electricity bill')">Preview </button>
+        </div>
+    </main>
+
+    <main id="dth" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>DTH Recharge</h2>
+
+        <div class="demo-card">
+            <div class="demo-label"></div>
+            <input placeholder="Demo subscriber ID">
+            <input type="number" placeholder="Demo amount">
+            <button class="primary" onclick="simulateAction('DTH recharge')">Preview demo</button>
+        </div>
+    </main>
+
+    <main id="bills" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Other Bills</h2>
+
+        <div class="demo-card">
+            <div class="demo-label"></div>
+            <p>Choose a demonstration category</p>
+            <button class="primary" onclick="simulateAction('Water bill')">Water bill </button>
+            <button class="primary" onclick="simulateAction('Gas bill')">Gas bill </button>
+        </div>
+    </main>
+
+    <main id="refer" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Refer & Earn</h2>
+
+        <div class="demo-card center">
+            <span class="big-icon">🎁</span>
+            <h3>Invite your friends</h3>
+            <p>Sample referral reward: ₹100  points</p>
+            <p>Demo code: PURPLEDEMO</p>
+            <button class="primary" onclick="simulateAction('Referral')">Explore rewards</button>
+        </div>
+    </main>
+
+    <main id="loans" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Loan Information</h2>
+
+        <div class="demo-card">
+            <div class="demo-label">ILLUSTRATIVE INFORMATION</div>
+            <h3>Sample loan showcase</h3>
+            <p>Sample amount: ₹50,000</p>
+            <p>Sample duration: 12 months</p>
+            <p>No applications, credit checks or loan services are available.</p>
+            <button class="primary" onclick="simulateAction('Loan information')">View sample details</button>
+        </div>
+    </main>
+
+    <main id="rewards" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Rewards</h2>
+
+        <div class="demo-card center">
+            <span class="big-icon">🏆</span>
+            <h3>reward collection</h3>
+            <p>Sample reward points: 250</p>
+            <button class="primary" onclick="simulateAction('Rewards')">View rewards</button>
+        </div>
+    </main>
+
+    <main id="history" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Activity</h2>
+
+        <div id="fullActivity" class="activity-list">
+            <p class="empty">No  activity yet.</p>
+        </div>
+
+        <p class="disclaimer">All entries are demonstrations,  actual transactions.</p>
+    </main>
+
+    <main id="profile" class="page">
+        <button class="back" onclick="showPage('home')">← Back</button>
+        <h2>Demo Profile</h2>
+
+        <div class="demo-card">
+            <div class="demo-label">LOCAL  PROFILE</div>
+            <label>Display name</label>
+            <input id="profileName" placeholder="Enter display name">
+            <button class="primary" onclick="saveProfile()">Save profile</button>
+            <button class="secondary" onclick="resetDemo()">Reset demo data</button>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showPage('home')">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </button>
+
+        <button class="nav-item" onclick="showPage('allservices')">
+            <span class="nav-icon">⌕</span>
+            <span>All Services</span>
+        </button>
+
+        <button class="nav-qr" onclick="showPage('qr')">▦</button>
+
+        <button class="nav-item" onclick="showPage('history')">
+            <span class="nav-icon">▤</span>
+            <span>History</span>
+        </button>
+
+        <button class="nav-item" onclick="showPage('loans')">
+            <span class="nav-icon">▱</span>
+            <span>Loans</span>
+        </button>
+    </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => console.log("PurplePay Demo ready"))
+            .catch((error) => console.log("Service Worker error:", error));
+    });
+}
+</script>
+</body>
+</html>
