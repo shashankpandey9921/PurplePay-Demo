@@ -1,4 +1,4 @@
-const CACHE_NAME = "purplepay-demo-v1";
+const CACHE_NAME = "purplepay-demo-v2";
 
 const FILES_TO_CACHE = [
   "./",

@@ -1,5 +1,5 @@
 
-let balance = 25000;
+let balance = 1924;
 let userName = "Demo User";
 let balanceVisible = true;
 let activities = [];
@@ -84,7 +84,7 @@ function saveProfile() {
 function resetDemo() {
     if (!confirm("Reset all demonstration settings?")) return;
 
-    balance = 25000;
+    balance = 1924;
     userName = "Demo User";
     activities = [];
     balanceVisible = true;
